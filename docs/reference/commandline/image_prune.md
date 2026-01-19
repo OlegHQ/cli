@@ -58,7 +58,16 @@ Total reclaimed space: 16.43 MB
 ### <a name="filter"></a> Filtering (--filter)
 
 The filtering flag (`--filter`) format is of "key=value". If there is more
-than one filter, then pass multiple flags (e.g., `--filter "foo=bar" --filter "bif=baz"`)
+than one filter, then pass multiple flags (e.g., `--filter "foo=bar" --filter "bif=baz"`).
+
+When combining multiple filters, the following rules apply:
+
+- Multiple filters with the **same key** are combined with **OR** logic
+  (e.g., `--filter "label=env=dev" --filter "label=env=staging"` matches images
+  with either label).
+- Multiple filters with **different keys** are combined with **AND** logic
+  (e.g., `--filter "label=env=dev" --filter "until=24h"` matches only images
+  that have the label AND were created before the timestamp).
 
 The currently supported filters are:
 
